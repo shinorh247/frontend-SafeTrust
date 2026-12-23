@@ -19,15 +19,9 @@ const Layout = ({ children }: { children: ReactNode }) => {
     <WalletProviderScoped>
       <LazyMotionProvider>
         <div className="dashboard-shell flex min-h-dvh">
-          <Header
-            onMenuClick={
-              isProfileSettingsPage
-                ? undefined
-                : () => setIsSidebarOpen(!isSidebarOpen)
-            }
-          />
+          <Header onMenuClick={() => setIsSidebarOpen(!isSidebarOpen)} />
 
-          {isSidebarOpen && !isProfileSettingsPage && (
+          {isSidebarOpen && (
             <div
               className="fixed inset-0 bg-black/50 z-30 md:hidden"
               onClick={() => setIsSidebarOpen(false)}
